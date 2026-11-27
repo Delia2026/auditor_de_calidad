@@ -50,3 +50,19 @@ for candidato in candidatos :
 print("total de candidatos:", len(candidatos))
 print("candidatos validos:", len(validos))
 print("camdidatos invalidos:", len(invalidos))
+
+
+# 2. Medir equidad por grupo
+grupo_1 = []
+grupo_2 = []
+
+    # 2.1. Metemos a cada candidato al grupo que corresponde
+for candidato in validos:
+
+    # 2.2. comprobamos
+  if candidato["grupo"] == "Grupo_1":
+    grupo_1.append(candidato)
+
+    # 2.3. gusdamos
+else :
+    grupo_2.append (candidato)
