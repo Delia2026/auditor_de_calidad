@@ -37,6 +37,16 @@ def determinar_validez_candidato(candidato):
         validez = True
     return validez
 
+def medir_equidad_por_grupo(grupo): 
+    promedio = sum(c["puntaje_tecnico"] for c in grupo) / len(grupo)
+    contratados = sum(1 for c in grupo if c["contratado"])
+    tasa = (contratados / len(grupo)) * 100
+    return {
+        "promedio": promedio, 
+        "tasa": tasa
+    }
+
+
 # Se esta llenando la lista vacia       
 for candidato in candidatos :
 
@@ -66,3 +76,21 @@ for candidato in validos:
     # 2.3. gusdamos
 else :
     grupo_2.append (candidato)
+
+
+# 2.4. calcular el promedio técnico
+resultado_grupo_1 = medir_equidad_por_grupo(grupo_1) 
+resultado_grupo_2 = medir_equidad_por_grupo(grupo_2) 
+
+# MOSTRAR RESULTADOS
+
+print("\nRESULTADOS POR GRUPO")
+
+print("Grupo 1:")
+print("Promedio tecnico:", resultado_grupo_1["promedio"])
+print("Tasa de contratacion:", resultado_grupo_1["tasa"], "%")
+
+print("Grupo 2:")
+print("Promedio tecnico:", resultado_grupo_2["promedio"])
+print("Tasa de contratacion:", resultado_grupo_2["tasa"], "%")
+
