@@ -36,3 +36,17 @@ def determinar_validez_candidato(candidato):
     else:
         validez = True
     return validez
+
+# Se esta llenando la lista vacia       
+for candidato in candidatos :
+
+    valido = determinar_validez_candidato(candidato)
+    if valido:
+       validos.append(candidato)
+    else:
+       invalidos.append(candidato)
+
+# 1.5. Mostramos los resultados
+print("total de candidatos:", len(candidatos))
+print("candidatos validos:", len(validos))
+print("camdidatos invalidos:", len(invalidos))
