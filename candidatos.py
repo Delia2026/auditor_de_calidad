@@ -1,0 +1,38 @@
+candidatos = [
+{"id": "C01", "grupo": "Grupo_1", "experiencia_anos": 5, "puntaje_tecnico": 88, 
+"contratado": True},
+{"id": "C02", "grupo": "Grupo_1", "experiencia_anos": 4, "puntaje_tecnico": 82, 
+"contratado": True},
+{"id": "C03", "grupo": "Grupo_1", "experiencia_anos": 6, "puntaje_tecnico": 91, 
+"contratado": True},
+{"id": "C04", "grupo": "Grupo_1", "experiencia_anos": 2, "puntaje_tecnico": 65, 
+"contratado": False},
+{"id": "C05", "grupo": "Grupo_1", "experiencia_anos": 3, "puntaje_tecnico": 79, 
+"contratado": True},
+{"id": "C06", "grupo": "Grupo_2", "experiencia_anos": 5, "puntaje_tecnico": 89, 
+"contratado": False},
+{"id": "C07", "grupo": "Grupo_2", "experiencia_anos": 6, "puntaje_tecnico": 92, 
+"contratado": True},
+{"id": "C08", "grupo": "Grupo_2", "experiencia_anos": 4, "puntaje_tecnico": 85, 
+"contratado": False},
+{"id": "C09", "grupo": "Grupo_2", "experiencia_anos": -1, "puntaje_tecnico": 80, 
+"contratado": False},
+{"id": "C10", "grupo": "Grupo_2", "experiencia_anos": 5, "puntaje_tecnico": None, 
+"contratado": False},
+{"id": "C11", "grupo": "Grupo_2", "experiencia_anos": 4, "puntaje_tecnico": 84, 
+"contratado": False}
+]
+
+# 1. creamos listas vacias para validar la informacion
+validos = []
+invalidos = []
+
+def determinar_validez_candidato(candidato):
+    # validos: candidatos con datos correctos.
+    # invalidos: candidatos con datos incorrectos o faltantes.
+    if (candidato["experiencia_anos"] < 0 or
+         candidato["puntaje_tecnico"] is None) :
+       validez = False
+    else:
+        validez = True
+    return validez
