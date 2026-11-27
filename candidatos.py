@@ -38,12 +38,27 @@ def determinar_validez_candidato(candidato):
     return validez
 
 def medir_equidad_por_grupo(grupo): 
+    # 2. Medir equidad por grupo
     promedio = sum(c["puntaje_tecnico"] for c in grupo) / len(grupo)
     contratados = sum(1 for c in grupo if c["contratado"])
     tasa = (contratados / len(grupo)) * 100
     return {
         "promedio": promedio, 
         "tasa": tasa
+    }
+
+def activar_alerta_etica(resultado_g1, resultado_g2):
+    # 3 ALERTA ETICA
+    diferencia_contratacion = abs(
+        resultado_g1["tasa"] - resultado_g2["tasa"]
+    )
+
+    diferencia_tecnica = abs(
+        resultado_g1["promedio"] - resultado_g2["promedio"]
+    )
+    return {
+       "diferencia_contratacion": diferencia_contratacion,
+       "diferencia_tecnica": diferencia_tecnica
     }
 
 
@@ -77,7 +92,6 @@ for candidato in validos:
 else :
     grupo_2.append (candidato)
 
-
 # 2.4. calcular el promedio técnico
 resultado_grupo_1 = medir_equidad_por_grupo(grupo_1) 
 resultado_grupo_2 = medir_equidad_por_grupo(grupo_2) 
@@ -94,3 +108,22 @@ print("Grupo 2:")
 print("Promedio tecnico:", resultado_grupo_2["promedio"])
 print("Tasa de contratacion:", resultado_grupo_2["tasa"], "%")
 
+
+
+# alerta etica
+
+alerta_etica = activar_alerta_etica(
+   resultado_grupo_1,
+   resultado_grupo_2
+)
+
+print("\nDIFERENCIAS")
+print("Diferencia en contratacion:", alerta_etica["diferencia_contratacion"], "puntos porcentuales")
+print("Diferencia tecnica:", alerta_etica["diferencia_tecnica"], "puntos")
+
+if alerta_etica["diferencia_contratacion"] > 20 and alerta_etica["diferencia_tecnica"] <= 10:
+
+    print("\nALERTA ETICA: Posible desigualdad en la contratacion")
+
+else:
+    print("\nNo se activa la alerta etica")
